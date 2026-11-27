@@ -14,9 +14,7 @@ CS344 Web Engineering · \*\*Assignment 2 (PHP and Fetch application)\*\*
 
 | Assigned idea | \*\*#19 Recycling Pickup Coordinator\*\* |
 
-| Working app URL | \*\*<< TODO: paste your deployed URL here >>\*\* |
-
-| Repository | https://github.com/Ridanawaz2701/GreenLoop-PHP |
+|| Repository | https://github.com/Ridanawaz2701/GreenLoop-PHP |
 
 
 
@@ -36,7 +34,7 @@ Residents browse weekly recycling pickup slots, request a pickup, and later edit
 
 
 
-\- PHP 8.5 with the `pdo\_sqlite` extension (on by default in the official builds and in XAMPP). PHP 8.3+ also runs it.
+\- PHP 8.5 with the `pdo\\\_sqlite` extension (on by default in the official builds and in XAMPP). PHP 8.3+ also runs it.
 
 \- No Composer packages, no frameworks.
 
@@ -62,7 +60,7 @@ php -S localhost:8000 -t public  # starts the app
 
 
 
-Open <http://localhost:8000>. To reset the data at any time: `php database/seed.php --fresh`.
+Open [http://localhost:8000](http://localhost:8000). To reset the data at any time: `php database/seed.php --fresh`.
 
 
 
@@ -76,7 +74,7 @@ Open <http://localhost:8000>. To reset the data at any time: `php database/seed.
 
 ```bash
 
-php tests/run\_tests.php
+php tests/run\\\_tests.php
 
 ```
 
@@ -120,7 +118,7 @@ The script starts its own temporary server and a throwaway database (your real d
 
 | `api/meta.php` | GET | Materials, zones, CSRF token |
 
-| `api/slots.php?zone=\&day=\&material=\&q=\&available=1` | GET | Filtered slots with live `space\_left` |
+| `api/slots.php?zone=\\\&day=\\\&material=\\\&q=\\\&available=1` | GET | Filtered slots with live `space\\\_left` |
 
 | `api/requests.php` | GET | The current session's requests |
 
@@ -148,7 +146,7 @@ Slots and "My requests" each show \*\*loading\*\*, \*\*empty\*\*, \*\*error (wit
 
 
 
-Prepared statements everywhere · server-side validation · `textContent`/`htmlspecialchars`/JSON-escaping for output · session-bound ownership (`403` on other people's requests) · CSRF header token · Content-Security-Policy · `HttpOnly` + `SameSite` cookie · transaction around capacity checks. Browser storage keeps only the last zone filter and the "only slots with space" checkbox. Details are in `DESIGN\_NOTE.md`.
+Prepared statements everywhere · server-side validation · `textContent`/`htmlspecialchars`/JSON-escaping for output · session-bound ownership (`403` on other people's requests) · CSRF header token · Content-Security-Policy · `HttpOnly` + `SameSite` cookie · transaction around capacity checks. Browser storage keeps only the last zone filter and the "only slots with space" checkbox. Details are in `DESIGN\\\_NOTE.md`.
 
 
 
@@ -164,7 +162,7 @@ Prepared statements everywhere · server-side validation · `textContent`/`htmls
 
 | `public/app.js`, `public/styles.css` | Fetch client and Assignment 1 styling |
 
-| `public/api/\*.php` | JSON endpoints |
+| `public/api/\\\*.php` | JSON endpoints |
 
 | `src/bootstrap.php` | PDO connection, session, CSRF, JSON/error helpers |
 
@@ -172,11 +170,11 @@ Prepared statements everywhere · server-side validation · `textContent`/`htmls
 
 | `database/schema.sql`, `database/seed.php` | Schema and seed script |
 
-| `tests/run\_tests.php` | HTTP test suite |
+| `tests/run\\\_tests.php` | HTTP test suite |
 
 | `Dockerfile` | Optional deployment on a Docker host |
 
-| `DESIGN\_NOTE.md` | Design, client vs server, protections |
+| `DESIGN\\\_NOTE.md` | Design, client vs server, protections |
 
 
 
@@ -184,7 +182,7 @@ Prepared statements everywhere · server-side validation · `textContent`/`htmls
 
 
 
-GitHub Pages cannot run PHP. Use a host that runs PHP or Docker (for example Render with the included `Dockerfile`, or any PHP host with `pdo\_sqlite`; on a plain PHP host run `php database/seed.php` once, or open the seed through SSH/console). Set nothing secret: the app has no credentials. On Render's free tier the SQLite file is recreated on each restart, which is fine for demo data.
+GitHub Pages cannot run PHP. Use a host that runs PHP or Docker (for example Render with the included `Dockerfile`, or any PHP host with `pdo\\\_sqlite`; on a plain PHP host run `php database/seed.php` once, or open the seed through SSH/console). Set nothing secret: the app has no credentials. On Render's free tier the SQLite file is recreated on each restart, which is fine for demo data.
 
 
 
