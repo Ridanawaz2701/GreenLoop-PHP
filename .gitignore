@@ -1,0 +1,4 @@
+database/*.sqlite
+*.sqlite-journal
+.env
+.DS_Store
